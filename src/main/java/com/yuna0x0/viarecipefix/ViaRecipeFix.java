@@ -9,6 +9,6 @@ public class ViaRecipeFix implements DedicatedServerModInitializer {
 
 	@Override
 	public void onInitializeServer() {
-		LOGGER.info("ViaRecipeFix loaded - will skip Fabric recipe sync for older protocol clients");
+		LOGGER.info("ViaRecipeFix loaded - will skip Fabric recipe sync for non-native protocol clients");
 	}
 }

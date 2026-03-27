@@ -3,6 +3,7 @@ package com.yuna0x0.viarecipefix.mixin;
 import com.yuna0x0.viarecipefix.ViaVersionHelper;
 import net.fabricmc.fabric.impl.recipe.sync.RecipeSyncImpl;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.SharedConstants;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +19,12 @@ public abstract class RecipeSyncImplMixin {
 	private static final Logger LOGGER = LoggerFactory.getLogger("viaversion-recipe-fix");
 
 	/**
-	 * Cancel recipe sync for clients connecting via ViaBackwards with a protocol version
-	 * older than the server's native protocol. ViaBackwards does not translate Fabric API's
-	 * custom RecipeSyncPayloadS2C packet, causing the client to misparse the data and crash.
+	 * Cancel recipe sync for clients connecting via ViaVersion/ViaBackwards with a different
+	 * protocol version than the server. Neither ViaVersion nor ViaBackwards translates Fabric
+	 * API's custom RecipeSyncPayloadS2C packet, causing the client to misparse the data and crash.
 	 */
 	@Inject(method = "sendRecipes", at = @At("HEAD"), cancellable = true)
-	private static void viaRecipeFix$skipForOlderClients(ServerPlayerEntity player, boolean exist, CallbackInfo ci) {
+	private static void viaRecipeFix$skipForNonNativeClients(ServerPlayerEntity player, boolean exist, CallbackInfo ci) {
 		if (!FabricLoader.getInstance().isModLoaded("viafabric")) {
 			return;
 		}
@@ -36,12 +37,14 @@ public abstract class RecipeSyncImplMixin {
 				return;
 			}
 
-			int serverVersion = ViaVersionHelper.getServerProtocolVersion();
+			// Use Minecraft's own protocol version — guaranteed to be the server's native version
+			int serverVersion = SharedConstants.getProtocolVersion();
 
-			// If the client is on an older protocol than the server, skip sending the recipe sync packet
-			if (playerVersion < serverVersion) {
-				LOGGER.debug("Skipping Fabric recipe sync for player {} (protocol version {})",
-						player.getGameProfile().name(), playerVersion);
+			// Skip recipe sync for any client not on the server's native protocol version,
+			// as ViaVersion/ViaBackwards does not translate Fabric API's custom_payload packets
+			if (playerVersion != serverVersion) {
+				LOGGER.debug("Skipping Fabric recipe sync for player {} (protocol version {}, server version {})",
+						player.getGameProfile().name(), playerVersion, serverVersion);
 				ci.cancel();
 			}
 		} catch (Exception e) {

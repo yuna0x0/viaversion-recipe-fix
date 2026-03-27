@@ -3,7 +3,7 @@
   "id": "viaversion-recipe-fix",
   "version": "${version}",
   "name": "ViaVersion Recipe Fix",
-  "description": "Prevents Fabric API recipe sync packets from crashing clients connecting via ViaBackwards with older protocol versions.",
+  "description": "Prevents Fabric API recipe sync packets from crashing clients connecting via ViaVersion/ViaBackwards with non-native protocol versions.",
   "authors": ["yuna0x0"],
   "contact": {
     "sources": "https://github.com/yuna0x0/viaversion-recipe-fix",

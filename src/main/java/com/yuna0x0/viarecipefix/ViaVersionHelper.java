@@ -14,8 +14,4 @@ public final class ViaVersionHelper {
 	public static int getPlayerProtocolVersion(UUID uuid) {
 		return Via.getAPI().getPlayerVersion(uuid);
 	}
-
-	public static int getServerProtocolVersion() {
-		return Via.getAPI().getServerVersion().highestSupportedProtocolVersion().getVersion();
-	}
 }
