@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.yuna0x0.viarecipefix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "server": [
+    "RecipeSyncImplMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

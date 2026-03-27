@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "viaversion-recipe-fix",
+  "version": "${version}",
+  "name": "ViaVersion Recipe Fix",
+  "description": "Prevents Fabric API recipe sync packets from crashing clients connecting via ViaBackwards with older protocol versions.",
+  "authors": ["yuna0x0"],
+  "contact": {
+    "sources": "https://github.com/yuna0x0/viaversion-recipe-fix",
+    "issues": "https://github.com/yuna0x0/viaversion-recipe-fix/issues"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.yuna0x0.viarecipefix.ViaRecipeFix"
+    ]
+  },
+  "mixins": [
+    "viaversion-recipe-fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": ">=1.21.10",
+    "java": ">=21",
+    "fabric-recipe-api-v1": "*"
+  },
+  "suggests": {
+    "viafabric": "*",
+    "viaversion": "*",
+    "viabackwards": "*"
+  }
+}
