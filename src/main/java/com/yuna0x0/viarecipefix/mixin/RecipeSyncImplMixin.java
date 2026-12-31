@@ -4,7 +4,7 @@ import com.yuna0x0.viarecipefix.ViaVersionHelper;
 import net.fabricmc.fabric.impl.recipe.sync.RecipeSyncImpl;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
-import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,13 +24,13 @@ public abstract class RecipeSyncImplMixin {
 	 * API's custom RecipeSyncPayloadS2C packet, causing the client to misparse the data and crash.
 	 */
 	@Inject(method = "sendRecipes", at = @At("HEAD"), cancellable = true)
-	private static void viaRecipeFix$skipForNonNativeClients(ServerPlayerEntity player, boolean exist, CallbackInfo ci) {
+	private static void viaRecipeFix$skipForNonNativeClients(ServerPlayer player, boolean exist, CallbackInfo ci) {
 		if (!FabricLoader.getInstance().isModLoaded("viafabric")) {
 			return;
 		}
 
 		try {
-			int playerVersion = ViaVersionHelper.getPlayerProtocolVersion(player.getUuid());
+			int playerVersion = ViaVersionHelper.getPlayerProtocolVersion(player.getUUID());
 
 			// -1 means ViaVersion doesn't know this player (native version client)
 			if (playerVersion == -1) {
